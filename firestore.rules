@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // Put the two parents' User UIDs here (Firebase console > Authentication > Users).
+    function parentIds() {
+      return ['PASTE_FIRST_PARENT_UID', 'PASTE_SECOND_PARENT_UID'];
+    }
+
+    function isParent() {
+      return request.auth != null && request.auth.uid in parentIds();
+    }
+    function isKid(kid) {
+      return request.auth != null && request.auth.uid == kid
+        && exists(/databases/$(db)/documents/kids/$(kid));
+    }
+    function inFamily() {
+      return isParent() || (request.auth != null && isKid(request.auth.uid));
+    }
+    // Kids can undo a purchase or a move for two minutes. After that, only a parent can.
+    function justMade() {
+      return request.time < resource.data.at + duration.value(2, 'm');
+    }
+
+    match /parents/{uid} {
+      allow read: if inFamily();
+      allow write: if isParent() && request.auth.uid == uid;
+    }
+    match /config/{id} {
+      allow read: if inFamily();
+      allow write: if isParent();
+    }
+    // Passcodes. Parents only.
+    match /private/{kid} {
+      allow read, write: if isParent();
+    }
+
+    match /kids/{kid} {
+      allow read: if isParent() || isKid(kid);
+      allow write: if isParent();
+
+      match /tx/{id} {
+        allow read: if isParent() || isKid(kid);
+        allow write: if isParent();
+        // Kids can record a purchase from spending, or move spending into savings. Nothing else.
+        allow create: if isKid(kid)
+          && request.resource.data.keys().hasOnly(['type', 'amt', 'label', 'date', 'pot', 'cat', 'pic', 'thumb', 'at'])
+          && ((request.resource.data.type == 'out' && request.resource.data.pot == 'spend')
+            || (request.resource.data.type == 'move' && request.resource.data.pot == 'save'))
+          && request.resource.data.amt is int
+          && request.resource.data.amt > 0
+          && request.resource.data.amt <= 10000000
+          && request.resource.data.at == request.time;
+        allow delete: if isKid(kid) && justMade();
+      }
+      match /photos/{id} {
+        allow read: if isParent() || isKid(kid);
+        allow write: if isParent();
+        allow create: if isKid(kid) && request.resource.data.at == request.time;
+        allow delete: if isKid(kid) && justMade();
+      }
+      match /goals/{id} {
+        allow read, write: if isParent() || isKid(kid);
+      }
+      match /wait/{id} {
+        allow read, write: if isParent() || isKid(kid);
+      }
+      // Kids can ask. Only a parent can answer.
+      match /asks/{id} {
+        allow read: if isParent() || isKid(kid);
+        allow write: if isParent();
+        allow create: if isKid(kid)
+          && request.resource.data.st == 'ask'
+          && request.resource.data.amt is int
+          && request.resource.data.amt > 0;
+        allow delete: if isKid(kid);
+      }
+    }
+
+    match /push/{id} {
+      allow create, update: if inFamily()
+        && request.resource.data.uid == request.auth.uid
+        && (isParent() || request.resource.data.role == 'kid');
+    }
+  }
+}
