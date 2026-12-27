@@ -19,12 +19,24 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .main{flex:1;padding-block:24px 110px}
 /* home */
 .home{background:#2743d9;color:#fff;flex:1;padding-block:34px 40px}
-.wal{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));margin-block:26px}
-.wal button{position:relative;height:196px;border-radius:24px;background:var(--k);color:#fff;text-align:left;padding:0;overflow:hidden;border:3px solid #fff;transition:transform .15s}
-.wal button:hover{transform:translateY(-4px)}
-.wal i{position:absolute;border-radius:6px;background:#eef3e6;border:2px solid #7c9a72;height:80px;left:22px;right:54px;top:14px;transform:rotate(-3deg)}.wal i+i{left:50px;right:24px;top:22px;transform:rotate(2deg);background:#fbf3dc;border-color:#c49a45}
-.wal span{position:absolute;inset:62px 0 0;background:var(--k);border-top:2px dashed #fff9;padding:20px 22px;font-size:32px;font-weight:700;line-height:1.1}.wal small{display:block;font-size:15px;font-weight:400;margin-top:6px}
-.wal b{position:absolute;right:0;top:106px;width:64px;height:40px;background:var(--k);border:2px solid #fff;border-right:0;border-radius:20px 0 0 20px}.wal b::after{content:"";position:absolute;left:11px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.pinv{background:var(--cv) var(--k)}.field{background-image:var(--cv,none)}
+.hm{background-color:#2743d9;padding-block:18px 28px;display:flex}.hm .w{display:flex;flex-direction:column}
+.think{position:relative;height:clamp(196px,50vw,270px);max-width:520px;width:100%;margin:0 auto 12px}
+.think h1{position:absolute;inset:29% 24% auto;text-align:center;color:#141b4d;font-size:clamp(25px,7.2vw,40px)}
+.bub{position:absolute;left:15%;width:70%;height:100%;fill:#fff}
+.st{position:absolute;width:60px;stroke:#141b4d;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible;z-index:1}
+@media(min-width:600px){.st{scale:1.35}}
+.wal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.wlt{position:relative;display:block;width:100%;height:210px;border-radius:22px;color:#fff;text-align:left;padding:0;overflow:hidden;background:color-mix(in srgb,var(--k) 72%,#000);box-shadow:0 0 0 3px #fff,0 10px 0 3px #0003;transition:transform .15s}
+button.wlt:hover{transform:translateY(-4px)}
+.wlt i{position:absolute;border-radius:6px;background:#e2f1dc;border:2px solid #2f6b2c;height:90px;left:14px;right:34px;top:14px;transform:rotate(-4deg)}.wlt i+i{left:34px;right:14px;top:24px;transform:rotate(3deg);background:#fdebcb;border-color:#93580b}
+.wlt span{position:absolute;inset:60px 0 0;background:var(--cv) var(--k);border-radius:16px 16px 0 0;display:flex;align-items:flex-end;padding:12px}.wlt span::before{content:"";position:absolute;inset:7px;border:2px dashed #ffffffa0;border-radius:11px}
+.wlt em{position:relative;font-style:normal;font-size:25px;font-weight:700;line-height:1.1;background:var(--k);border-radius:10px;padding:5px 11px;margin:4px;overflow-wrap:anywhere}
+.wlt b{position:absolute;right:0;top:92px;width:54px;height:38px;background:var(--k);border:2px solid #fff;border-right:0;border-radius:19px 0 0 19px}.wlt b::after{content:"";position:absolute;left:9px;top:9px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.foot{margin-top:auto;padding-top:30px;text-align:center}.b.ghost{border:2px solid #fff;background:#2743d9}
+/* wallet designer */
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:8px}#prev{padding:3px 3px 13px}#prev .wlt{height:170px;max-width:240px;margin:auto;box-shadow:0 8px 0 #0003}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.sw label{position:relative;display:block;cursor:pointer}.sw input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;margin:0}.sw span{display:block;height:48px;border-radius:12px;background-color:var(--k);box-shadow:inset 0 0 0 1px #0003}.sw :checked+span{outline:3px solid var(--ink);outline-offset:2px}.sw :focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
 /* pin */
 .pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center;margin-top:24px}.pad button{height:76px;border-radius:50%;background:#fff;color:#171a26;font-size:28px;font-weight:600}.pad button.t{background:none;color:#fff;font-size:16px}
 .dots{display:flex;gap:14px;justify-content:center;margin-top:24px}.dots i{width:18px;height:18px;border:2px solid #fff;border-radius:50%}.dots i.on{background:var(--sun);border-color:var(--sun)}
